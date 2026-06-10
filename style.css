@@ -1,0 +1,510 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+    --fundo: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --vidro: rgba(255, 255, 255, 0.12);
+    --borda: rgba(255, 255, 255, 0.2);
+    --texto: #ffffff;
+    --ganho: #10b981;
+    --gasto: #ef4444;
+    --destaque: #f59e0b;
+    --meta: #8b5cf6;
+    --sombra: 0 8px 32px rgba(0,0,0,0.25);
+    --raio: 16px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fundo);
+    padding: 20px 15px;
+    color: var(--texto);
+}
+
+/* Tela de Senha */
+.tela-senha {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--fundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.card-senha {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    padding: 30px;
+}
+
+.card-senha input {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 1rem;
+}
+
+.app-container {
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.glass {
+    background: var(--vidro);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 24px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    text-align: center;
+    position: relative;
+}
+
+.cabecalho h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--destaque);
+}
+
+.cabecalho p {
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.saldo-principal {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.saldo-principal h2 {
+    font-size: 2.3rem;
+    margin-top: 6px;
+    font-weight: 800;
+}
+
+.resumo-rapido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.resumo-item {
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+}
+
+.resumo-item.ganho {
+    border-left: 4px solid var(--ganho);
+}
+
+.resumo-item.gasto {
+    border-left: 4px solid var(--gasto);
+}
+
+.resumo-item strong {
+    font-size: 1.1rem;
+    margin-top: 4px;
+    display: block;
+}
+
+.btn-config {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-config:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* Seções */
+.secao h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+/* Meta */
+.form-meta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.campo-meta {
+    flex: 1;
+    min-width: 200px;
+}
+
+.campo-meta label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.campo-meta input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.btn-meta {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--meta);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: 0.2s;
+}
+
+.btn-meta:hover {
+    background: #7c3aed;
+}
+
+.card-meta {
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.info-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-meta strong {
+    color: var(--meta);
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progresso {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ganho), #34d399);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.texto-progresso {
+    text-align: center;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.texto-dica {
+    text-align: center;
+    padding: 15px;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 10px;
+    border-left: 4px solid var(--destaque);
+    line-height: 1.6;
+}
+
+/* Relatórios */
+.relatorios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.relatorio-item {
+    background: rgba(255,255,255,0.08);
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.relatorio-item.destaque {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+    grid-column: span 2;
+}
+
+.relatorio-item p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 6px 0 4px 0;
+}
+
+.relatorio-item small {
+    opacity: 0.7;
+    font-size: 0.75rem;
+}
+
+/* Busca e Filtros */
+.busca-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+.busca-filtros input, .busca-filtros select {
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    outline: none;
+}
+
+.busca-filtros select option {
+    background: #1e293b;
+}
+
+/* Formulário */
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.campo input, .campo select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.campo input:focus, .campo select:focus {
+    border-color: var(--destaque);
+    background: rgba(255,255,255,0.25);
+}
+
+.campo select option {
+    background: #1e293b;
+    color: white;
+}
+
+.tipo-container {
+    margin-bottom: 20px;
+}
+
+.botoes-tipo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-tipo {
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-tipo.entrada.ativo {
+    background: var(--ganho);
+    border-color: var(--ganho);
+}
+
+.btn-tipo.saida.ativo {
+    background: var(--gasto);
+    border-color: var(--gasto);
+}
+
+.btn-principal {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--destaque), var(--gasto));
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+.btn-principal:hover {
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-secundario:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* Lista */
+.lista-vazia {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.item-transacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--borda);
+}
+
+.info-transacao .descricao {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.info-transacao .detalhes {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.valor-transacao {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.valor-transacao.entrada { color: var(--ganho); }
+.valor-transacao.saida { color: var(--gasto); }
+
+.acoes-transacao {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar, .btn-excluir {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.btn-editar {
+    color: var(--destaque);
+}
+
+.btn-editar:hover {
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.btn-excluir {
+    color: var(--gasto);
+}
+
+.btn-excluir:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* Modais */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    padding: 20px;
+}
+
+.modal-conteudo {
+    margin: 10% auto;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+}
+
+.fechar {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botoes-modal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}

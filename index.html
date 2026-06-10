@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Tela de Senha -->
+    <div id="telaSenha" class="tela-senha">
+        <div class="card-senha glass">
+            <h2>🔒 Acesso ao App</h2>
+            <p>Digite sua senha para continuar</p>
+            <input type="password" id="senhaAcesso" placeholder="Senha">
+            <button onclick="verificarSenha()" class="btn-principal">Acessar</button>
+            <small id="textoSenha">*Senha padrão: 1234 (você pode alterar depois)</small>
+        </div>
+    </div>
+
+    <div id="appPrincipal" class="app-container" style="display: none;">
+        <!-- Cabeçalho Principal -->
+        <header class="cabecalho glass">
+            <h1>📊 Controle Financeiro</h1>
+            <p>Seu dinheiro organizado em detalhes</p>
+            
+            <div class="saldo-principal">
+                <span>Saldo Atual</span>
+                <h2 id="saldoTotal">R$ 0,00</h2>
+            </div>
+
+            <div class="resumo-rapido">
+                <div class="resumo-item ganho">
+                    <span>Total Ganho</span>
+                    <strong id="totalGanho">R$ 0,00</strong>
+                </div>
+                <div class="resumo-item gasto">
+                    <span>Total Gasto</span>
+                    <strong id="totalGasto">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <button onclick="abrirConfiguracoes()" class="btn-config">⚙️ Configurações</button>
+        </header>
+
+        <!-- 🎯 Meta de Economia -->
+        <section class="secao glass">
+            <h3>🎯 Meta de Economia</h3>
+            <form id="formMeta" class="form-meta">
+                <div class="campo-meta">
+                    <label>Quanto quer economizar este mês?</label>
+                    <input type="number" id="valorMeta" step="0.01" min="0" placeholder="Ex: 500,00">
+                </div>
+                <button type="submit" class="btn-meta">Salvar Meta</button>
+            </form>
+
+            <div id="cardMeta" class="card-meta" style="display: none;">
+                <div class="info-meta">
+                    <span>Meta: <strong id="metaValor">R$ 0,00</strong></span>
+                    <span>Economizado: <strong id="valorEconomizado">R$ 0,00</strong></span>
+                    <span>Falta: <strong id="valorFalta">R$ 0,00</strong></span>
+                </div>
+                <div class="barra-progresso">
+                    <div id="barraProgresso" class="progresso" style="width: 0%"></div>
+                </div>
+                <p id="textoProgresso" class="texto-progresso">0% da meta atingida</p>
+            </div>
+        </section>
+
+        <!-- 💡 Dicas de Economia -->
+        <section id="secaoDicas" class="secao glass" style="display: none;">
+            <h3>💡 Dicas para Economizar</h3>
+            <p id="textoDica" class="texto-dica"></p>
+        </section>
+
+        <!-- 📈 Resumo por Período -->
+        <section class="secao glass">
+            <h3>📈 Resumo por Período</h3>
+            <div class="relatorios">
+                <div class="relatorio-item">
+                    <span>Hoje</span>
+                    <p id="resumoDia">R$ 0,00</p>
+                </div>
+                <div class="relatorio-item">
+                    <span>Esta Semana</span>
+                    <p id="resumoSemana">R$ 0,00</p>
+                </div>
+                <div class="relatorio-item">
+                    <span>Este Mês</span>
+                    <p id="resumoMes">R$ 0,00</p>
+                </div>
+                <div class="relatorio-item destaque">
+                    <span>Média por Hora</span>
+                    <p id="ganhoPorHora">R$ 0,00</p>
+                    <small>(baseado em 8h/dia)</small>
+                </div>
+            </div>
+
+            <canvas id="graficoResumo" height="150"></canvas>
+            <canvas id="graficoCategorias" height="180" style="margin-top: 20px;"></canvas>
+        </section>
+
+        <!-- ➕ Nova Transação -->
+        <section class="secao glass">
+            <h3>➕ Nova Transação</h3>
+            <form id="formTransacao">
+                <div class="campo">
+                    <label>Descrição</label>
+                    <input type="text" id="descricao" required placeholder="Ex: Salário, Mercado">
+                </div>
+
+                <div class="campo">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="valor" step="0.01" min="0.01" required placeholder="0,00">
+                </div>
+
+                <div class="campo">
+                    <label>Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione</option>
+                        <option value="salario">Salário</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="moradia">Moradia</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="saude">Saúde</option>
+                        <option value="educacao">Educação</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>
+                        <input type="checkbox" id="recorrente"> Transação recorrente (repete todo mês)
+                    </label>
+                </div>
+
+                <div class="tipo-container">
+                    <label>Tipo:</label>
+                    <div class="botoes-tipo">
+                        <button type="button" class="btn-tipo entrada ativo" data-tipo="entrada">💰 Ganho</button>
+                        <button type="button" class="btn-tipo saida" data-tipo="saida">💸 Gasto</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-principal">Salvar Transação</button>
+            </form>
+        </section>
+
+        <!-- 🔍 Busca e Filtros -->
+        <section class="secao glass">
+            <h3>🔍 Buscar no Histórico</h3>
+            <div class="busca-filtros">
+                <input type="text" id="buscaTexto" placeholder="Buscar por descrição...">
+                <select id="filtroTipo">
+                    <option value="todos">Todos</option>
+                    <option value="entrada">Só Ganhos</option>
+                    <option value="saida">Só Gastos</option>
+                </select>
+                <select id="filtroCategoria">
+                    <option value="todas">Todas as categorias</option>
+                    <option value="salario">Salário</option>
+                    <option value="alimentacao">Alimentação</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="moradia">Moradia</option>
+                    <option value="lazer">Lazer</option>
+                    <option value="saude">Saúde</option>
+                    <option value="educacao">Educação</option>
+                    <option value="outros">Outros</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 📋 Histórico Completo -->
+        <section class="secao glass">
+            <h3>📋 Histórico Completo</h3>
+            <div id="listaTransacoes" class="lista-vazia">
+                Nenhuma transação cadastrada ainda.
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="modalEditar" class="modal">
+        <div class="modal-conteudo glass">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <h3>✏️ Editar Transação</h3>
+            <form id="formEditar">
+                <input type="hidden" id="idEditar">
+                <div class="campo">
+                    <label>Descrição</label>
+                    <input type="text" id="descricaoEditar" required>
+                </div>
+                <div class="campo">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="valorEditar" step="0.01" min="0.01" required>
+                </div>
+                <div class="campo">
+                    <label>Categoria</label>
+                    <select id="categoriaEditar" required>
+                        <option value="salario">Salário</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="moradia">Moradia</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="saude">Saúde</option>
+                        <option value="educacao">Educação</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                <div class="botoes-modal">
+                    <button type="button" onclick="fecharModal()" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-principal">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Configurações -->
+    <div id="modalConfig" class="modal">
+        <div class="modal-conteudo glass">
+            <span class="fechar" onclick="fecharModalConfig()">&times;</span>
+            <h3>⚙️ Configurações</h3>
+            <form id="formConfig">
+                <div class="campo">
+                    <label>Alterar Senha de Acesso</label>
+                    <input type="password" id="novaSenha" placeholder="Nova senha">
+                </div>
+                <button type="submit" class="btn-principal">Salvar Configurações</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
